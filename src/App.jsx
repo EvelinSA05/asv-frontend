@@ -32,6 +32,69 @@ export default function App() {
   
   const [recordedPath, setRecordedPath] = useState([]);
 
+  useEffect(() => {
+    const wsUrl = "ws://10.18.1.30:3000/ws";
+    let ws;
+    let reconnectTimer;
+
+    const connectWS = () => {
+      ws = new WebSocket(wsUrl);
+
+      ws.onopen = () => {
+        console.log("Connected to WS:", wsUrl);
+        setConnected(true);
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          // console.log("Raw WS Data:", data); // Berhasil, jadi kita matikan agar console tidak penuh
+          
+          // Memeriksa jika datanya dibungkus di dalam "topic" dan "msg" (sesuai format baru)
+          if (data.topic === "asv/telemetry" && data.msg) {
+            setTelemetry(prev => ({ ...prev, ...data.msg }));
+          } 
+          // Antisipasi jika sewaktu-waktu dibungkus dengan "payload"
+          else if (data.topic === "asv/telemetry" && data.payload) {
+            setTelemetry(prev => ({ ...prev, ...data.payload }));
+          } 
+          // Jika datanya ada "topic" tapi isinya langsung disebar di object
+          else if (data.topic === "asv/telemetry") {
+            const { topic, ...telemetryData } = data;
+            setTelemetry(prev => ({ ...prev, ...telemetryData }));
+          } 
+          // Jika datanya mentah langsung (fallback)
+          else if (data.lat !== undefined || data.lon !== undefined || data.latitude !== undefined) {
+            setTelemetry(prev => ({ ...prev, ...data }));
+          }
+        } catch (e) {
+          console.error("Failed to parse WS message:", e);
+        }
+      };
+
+      ws.onclose = () => {
+        console.log("Disconnected from WS. Reconnecting in 5s...");
+        setConnected(false);
+        reconnectTimer = setTimeout(connectWS, 5000);
+      };
+
+      ws.onerror = (err) => {
+        console.error("WS error:", err);
+        ws.close();
+      };
+    };
+
+    connectWS();
+
+    return () => {
+      clearTimeout(reconnectTimer);
+      if (ws) {
+        ws.onclose = null;
+        ws.close();
+      }
+    };
+  }, []);
+
   // Dummy actions
   function clearTrail() {
     setTrail([]);
