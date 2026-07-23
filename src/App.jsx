@@ -61,23 +61,24 @@ export default function App() {
 
   return (
     <div className="font-sans text-slate-800 pb-10 bg-white min-h-screen">
-      <header className="z-50 fixed top-0 left-0 right-0 bg-teal-800 shadow-md shadow-teal-800/50 py-3 px-12 min-w-full flex items-center gap-4">
-        <img src={logoupn} alt="Logo UPN" className="w-12" />
-        <h1 className="font-extrabold text-2xl tracking-wide text-white flex items-baseline gap-2">
+      <header className="z-50 fixed top-0 left-0 right-0 bg-teal-800 shadow-md shadow-teal-800/50 py-3 px-4 md:px-8 lg:px-12 w-full flex items-center gap-3 md:gap-4 flex-wrap">
+        <img src={logoupn} alt="Logo UPN" className="w-10 md:w-12" />
+        <h1 className="font-extrabold text-xl md:text-2xl tracking-wide text-white flex flex-wrap items-baseline gap-1.5 md:gap-2">
           <span>NAUTRONICA</span>
-          <span className="text-yellow-300 text-3xl font-black tracking-widest">ASV</span>
-          <span className="font-bold text-xl tracking-normal opacity-90">UPN "VETERAN" JAWA TIMUR</span>
+          <span className="text-yellow-300 text-2xl md:text-3xl font-black tracking-widest">ASV</span>
+          <span className="font-bold text-lg md:text-xl tracking-normal opacity-90 hidden sm:inline">UPN "VETERAN" JAWA TIMUR</span>
+          <span className="font-bold text-lg tracking-normal opacity-90 sm:hidden">UPN JATIM</span>
         </h1>
       </header>
 
-      <div className="px-12 mt-28">
-        <div className="grid grid-cols-7 gap-12 min-w-full">
-          <div className="col-span-3 flex flex-col gap-8">
+      <div className="px-4 sm:px-8 lg:px-12 mt-28 md:mt-24 lg:mt-28">
+        <div className="grid grid-cols-1 xl:grid-cols-7 gap-8 lg:gap-12 w-full">
+          <div className="xl:col-span-3 flex flex-col gap-6 lg:gap-8">
             <StatusTelemetry telemetry={telemetry} connected={connected} />
             <MissionPanel mission={mission} />
           </div>
           
-          <div className="col-span-4 flex flex-col gap-8">
+          <div className="xl:col-span-4 flex flex-col gap-6 lg:gap-8">
             <ControlPanel
               telemetry={telemetry}
               recordedPath={recordedPath}
