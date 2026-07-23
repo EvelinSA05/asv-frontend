@@ -60,22 +60,24 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 pb-10 font-sans">
-      <header className="z-50 fixed top-0 left-0 right-0 bg-teal-900/90 backdrop-blur-md border-b border-teal-800 py-3 px-8 flex items-center gap-4">
-        <img src={logoupn} alt="Logo UPN" className="w-12 drop-shadow-sm" />
-        <h1 className="font-extrabold text-2xl tracking-tight text-white drop-shadow-sm">
-          NAUTRONICA <span className="text-yellow-400 font-black">ASV</span> <span className="font-medium opacity-90 text-xl ml-1">UPN "VETERAN" JAWA TIMUR</span>
+    <div className="font-sans text-slate-800 pb-10 bg-white min-h-screen">
+      <header className="z-50 fixed top-0 left-0 right-0 bg-teal-800 shadow-md shadow-teal-800/50 py-3 px-12 min-w-full flex items-center gap-4">
+        <img src={logoupn} alt="Logo UPN" className="w-12" />
+        <h1 className="font-extrabold text-2xl tracking-wide text-white flex items-baseline gap-2">
+          <span>NAUTRONICA</span>
+          <span className="text-yellow-300 text-3xl font-black tracking-widest">ASV</span>
+          <span className="font-bold text-xl tracking-normal opacity-90">UPN "VETERAN" JAWA TIMUR</span>
         </h1>
       </header>
 
-      <div className="px-8 mt-24 max-w-[1600px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 flex flex-col gap-6">
+      <div className="px-12 mt-28">
+        <div className="grid grid-cols-7 gap-12 min-w-full">
+          <div className="col-span-3 flex flex-col gap-8">
             <StatusTelemetry telemetry={telemetry} connected={connected} />
             <MissionPanel mission={mission} />
           </div>
           
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="col-span-4 flex flex-col gap-8">
             <ControlPanel
               telemetry={telemetry}
               recordedPath={recordedPath}

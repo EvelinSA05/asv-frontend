@@ -70,19 +70,19 @@ export default function Grid({
     .join(" ");
 
   return (
-    <div className="bg-slate-100 border-5 border-teal-700 rounded-2xl shadow-md shadow-black/27 p-6">
+    <div className="bg-slate-100 border-4 border-teal-700 rounded-2xl shadow-lg shadow-black/20 p-6">
       <div className="flex items-center justify-between mb-5">
         <div>
-          <h2 className="text-xl font-extrabold text-gray-800">
+          <h2 className="text-xl font-extrabold text-gray-800 tracking-tight">
             Trajectory Graph Mapping
           </h2>
         </div>
 
         <div
-          className={`px-4 py-2 rounded-full text-sm font-bold ${
+          className={`px-4 py-1.5 rounded-full text-xs tracking-widest font-bold shadow-sm ${
             insideArena
-              ? "bg-teal-800 text-white"
-              : "bg-yellow-300 text-teal-800"
+              ? "bg-teal-700 text-white"
+              : "bg-yellow-400 text-teal-900"
           }`}
         >
           {insideArena ? "IN ARENA" : "OUT / NO GPS"}
@@ -222,12 +222,12 @@ export default function Grid({
           </svg>
         </div>
 
-        <div className="flex flex-col gap-5">
-          <div className="grid grid-cols-2 gap-2">
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1">
             <button
               type="button"
               onClick={onClearTrail}
-              className="px-2 py-3 rounded-lg border text-sm font-bold bg-gray-100 text-teal-700 border-gray-300 hover:bg-gray-200 cursor-pointer"
+              className="px-2 py-3 rounded-lg border text-xs tracking-widest uppercase font-bold bg-white text-gray-600 border-gray-200 hover:bg-gray-50 shadow-sm"
             >
               CLEAR TRAIL
             </button>
@@ -240,11 +240,10 @@ export default function Grid({
           <InfoCard title="X Position" value={formatValue(xM)} unit="m" />
           <InfoCard title="Y Position" value={formatValue(yM)} unit="m" />
           <InfoCard
-            title="Gridd Cell"
+            title="Grid Cell"
             value={getGridCell(xM, yM, arenaSize)}
             unit=""
           />
-          <InfoCard title="Recorded WP" value={recordedPath.length} unit="" />
         </div>
       </div>
     </div>
@@ -253,12 +252,12 @@ export default function Grid({
 
 function InfoCard({ title, value, unit }) {
   return (
-    <div className="rounded-xl border border-gray-500 bg-gray-50 py-3 px-4">
-      <p className="text-lg text-gray-800 font-semibold uppercase">{title}</p>
+    <div className="rounded-xl border border-gray-200 bg-white shadow-md shadow-black/10 py-3 px-4 flex items-center justify-between">
+      <p className="text-xs text-gray-400 font-bold tracking-widest uppercase">{title}</p>
 
-      <div className="flex items-baseline gap-2">
-        <span className="text-xl font-extrabold text-teal-800">{value}</span>
-        <span className="text-lg font-bold text-teal-800">{unit}</span>
+      <div className="flex items-baseline gap-1">
+        <span className="text-xl font-black text-teal-800">{value}</span>
+        {unit && <span className="text-sm font-bold text-teal-800">{unit}</span>}
       </div>
     </div>
   );
