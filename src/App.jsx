@@ -72,13 +72,13 @@ export default function App() {
       </header>
 
       <div className="px-4 sm:px-8 lg:px-12 mt-28 md:mt-24 lg:mt-28">
-        <div className="grid grid-cols-1 xl:grid-cols-7 gap-6 lg:gap-12 w-full">
-          <div className="xl:col-span-3 flex flex-col gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 min-[1150px]:grid-cols-7 gap-6 lg:gap-12 w-full">
+          <div className="min-[1150px]:col-span-3 flex flex-col gap-6 lg:gap-8">
             <StatusTelemetry telemetry={telemetry} connected={connected} />
             <MissionPanel mission={mission} />
           </div>
           
-          <div className="xl:col-span-4 flex flex-col gap-6 lg:gap-8">
+          <div className="min-[1150px]:col-span-4 flex flex-col gap-6 lg:gap-8">
             <ControlPanel
               telemetry={telemetry}
               recordedPath={recordedPath}
