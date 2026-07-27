@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { sendCommand } from "../api";
 
 const MODES = ["HOLD", "MANUAL", "AUTO"];
 
@@ -20,23 +21,26 @@ export default function ControlPanel({
   useEffect(() => setSelectedMode(mode), [mode]);
   useEffect(() => setSelectedArmState(armed ? "ARMED" : "DISARMED"), [armed]);
 
-  async function mockAction(actionName, payload = {}) {
-    console.log(`Mock action called: ${actionName}`, payload);
+  async function handleAction(endpoint, payload = {}) {
     setLoading(true);
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-    setLoading(false);
+    try {
+      await sendCommand(endpoint, payload);
+    } catch (err) {
+      alert(`Gagal memproses aksi: ${err.message}`);
+    } finally {
+      setLoading(false);
+    }
   }
 
   function handleModeChange(nextMode) {
     setSelectedMode(nextMode);
-    mockAction("/api/mode", { mode: nextMode });
+    handleAction("/api/mode", { mode: nextMode });
   }
 
   function handleArmChange(nextState) {
     setSelectedArmState(nextState);
-    if (nextState === "ARMED") mockAction("/api/arm");
-    else mockAction("/api/disarm");
+    if (nextState === "ARMED") handleAction("/api/arm");
+    else handleAction("/api/disarm");
   }
 
   return (
@@ -135,7 +139,7 @@ export default function ControlPanel({
             </button>
             <button
               type="button"
-              onClick={() => alert("Mock export CSV clicked!")}
+              onClick={() => alert("Data Juri clicked (implement endpoint!)")}
               className="py-1.5 rounded-lg text-xs tracking-wider font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors"
             >
               Data Juri

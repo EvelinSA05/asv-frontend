@@ -1,99 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Grid from "./components/Grid";
 import MissionPanel from "./components/MissionPanel";
 import StatusTelemetry from "./components/StatusTelemetry";
 import ControlPanel from "./components/ControllPanel";
 import logoupn from "../src/assets/images/logo-1.png";
+import { useAsvWebSocket } from "./hooks/useAsvWebSocket";
 
 export default function App() {
-  const [connected, setConnected] = useState(true);
+  const { connected, telemetry } = useAsvWebSocket();
   
-  const [telemetry, setTelemetry] = useState({
-    lat: -7.250445,
-    lon: 112.768845,
-    hdg: 45.5,
-    speed: 1.2,
-    mode: "AUTO",
-    armed: true,
-    voltage: 12.4
-  });
-
-  const [mission, setMission] = useState({
-    mission_state: 2,
-    wp_seq: 1,
-    wp_count: 5,
-    mission_id: 123
-  });
-
-  const [trail, setTrail] = useState([
-    { lat: -7.250445, lon: 112.768845 },
-    { lat: -7.250500, lon: 112.768900 }
-  ]);
-  
+  const [mission, setMission] = useState({});
+  const [trail, setTrail] = useState([]);
   const [recordedPath, setRecordedPath] = useState([]);
-
-  useEffect(() => {
-    const wsUrl = "ws://10.18.1.30:3000/ws";
-    let ws;
-    let reconnectTimer;
-
-    const connectWS = () => {
-      ws = new WebSocket(wsUrl);
-
-      ws.onopen = () => {
-        console.log("Connected to WS:", wsUrl);
-        setConnected(true);
-      };
-
-      ws.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          // console.log("Raw WS Data:", data); // Berhasil, jadi kita matikan agar console tidak penuh
-          
-          // Memeriksa jika datanya dibungkus di dalam "topic" dan "msg" (sesuai format baru)
-          if (data.topic === "asv/telemetry" && data.msg) {
-            setTelemetry(prev => ({ ...prev, ...data.msg }));
-          } 
-          // Antisipasi jika sewaktu-waktu dibungkus dengan "payload"
-          else if (data.topic === "asv/telemetry" && data.payload) {
-            setTelemetry(prev => ({ ...prev, ...data.payload }));
-          } 
-          // Jika datanya ada "topic" tapi isinya langsung disebar di object
-          else if (data.topic === "asv/telemetry") {
-            const { topic, ...telemetryData } = data;
-            setTelemetry(prev => ({ ...prev, ...telemetryData }));
-          } 
-          // Jika datanya mentah langsung (fallback)
-          else if (data.lat !== undefined || data.lon !== undefined || data.latitude !== undefined) {
-            setTelemetry(prev => ({ ...prev, ...data }));
-          }
-        } catch (e) {
-          console.error("Failed to parse WS message:", e);
-        }
-      };
-
-      ws.onclose = () => {
-        console.log("Disconnected from WS. Reconnecting in 5s...");
-        setConnected(false);
-        reconnectTimer = setTimeout(connectWS, 5000);
-      };
-
-      ws.onerror = (err) => {
-        console.error("WS error:", err);
-        ws.close();
-      };
-    };
-
-    connectWS();
-
-    return () => {
-      clearTimeout(reconnectTimer);
-      if (ws) {
-        ws.onclose = null;
-        ws.close();
-      }
-    };
-  }, []);
 
   // Dummy actions
   function clearTrail() {
@@ -101,10 +19,12 @@ export default function App() {
   }
 
   function addWaypoint(speed) {
-    setRecordedPath((prev) => [
-      ...prev,
-      { lat: telemetry.lat, lon: telemetry.lon, speed }
-    ]);
+    if (telemetry.lat !== undefined && telemetry.lon !== undefined) {
+      setRecordedPath((prev) => [
+        ...prev,
+        { lat: telemetry.lat, lon: telemetry.lon, speed }
+      ]);
+    }
   }
 
   function clearRecording() {
